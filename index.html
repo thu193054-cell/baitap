@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi" data-pinyin="on" data-qvi="after">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 53: 第五十三课 - 看电影，学文化 | Luyện Nghe & Ôn Thi Tiếng Trung</title>
+  <meta name="description" content="Ứng dụng học tập tương tác ôn tập và luyện thi Bài 53: 第五十三课 - 看电影，学文化 (Xem phim, học văn hóa) với mô phỏng phòng thi nghe zh-CN, Pinyin, flashcard và thi thử thang 100." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Hero Header -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="lesson-kicker">
+          <span class="kicker-pill">BÀI 53 • HÁN NGỮ NGHE HIỂU</span>
+          <span class="voice-status-badge" id="voice-status-badge" title="Đã tích hợp âm thanh gốc Bài 53 cắt sẵn cho toàn bộ 32 câu và đoạn văn">
+            <span class="dot"></span>
+            <span id="voice-status-text">🎙️ Đã tích hợp Audio gốc Bài 53</span>
+          </span>
+        </div>
+        <h1 class="lesson-title">
+          <span class="zh-text">第五十三课：看电影，学文化</span>
+          <span class="pinyin-line lesson-title-py">Dì-wǔshísān kè: Kàn diànyǐng, xué wénhuà</span>
+        </h1>
+        <p class="lesson-subtitle">Xem phim, học văn hóa — Hệ thống luyện nghe phòng thi &amp; ôn tập toàn diện 32 câu chuẩn</p>
+      </div>
+
+      <div class="header-stats" aria-label="Thống kê tiến độ tổng quan">
+        <div class="stat-card">
+          <div class="stat-label">Tiến độ toàn bài</div>
+          <div class="stat-value"><span id="global-done-count">0</span><span class="stat-unit">/32 câu</span></div>
+          <div class="mini-progress" role="progressbar" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" id="global-progressbar">
+            <div class="mini-progress-fill" id="global-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="stat-card stat-card-accent">
+          <div class="stat-label">Kỷ lục Thi thử</div>
+          <div class="stat-value"><span id="best-exam-score">--</span><span class="stat-unit">/100</span></div>
+          <div class="stat-sub" id="best-exam-detail">Chưa có lượt thi</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Control Bar & Navigation Tabs -->
+  <div class="sticky-deck">
+    <div class="toolbar-strip">
+      <div class="container toolbar-inner">
+        <div class="toolbar-group">
+          <!-- Pinyin Switch -->
+          <button type="button" class="toggle-chip active" id="btn-toggle-pinyin" role="switch" aria-checked="true" title="Bật hoặc tắt hiển thị Pinyin cho toàn bộ câu hỏi và đáp án">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="chip-label">Pinyin</span>
+          </button>
+
+          <!-- Question Vietnamese Meaning Switch -->
+          <button type="button" class="toggle-chip" id="btn-toggle-qvi" role="switch" aria-checked="false" title="Hiện sẵn nghĩa tiếng Việt của câu hỏi & đáp án trước khi chọn (mặc định tự hiện sau khi chọn đáp án)">
+            <span class="switch-track"><span class="switch-thumb"></span></span>
+            <span class="chip-label">Dịch đề luôn</span>
+          </button>
+
+          <!-- Reading Speed Control -->
+          <div class="speed-segmented" role="group" aria-label="Tốc độ đọc tiếng Trung">
+            <span class="speed-prefix" aria-hidden="true">🗣️</span>
+            <button type="button" class="speed-btn" data-rate="0.75" id="speed-slow" title="Tốc độ đọc chậm 0.75x để nghe rõ từng âm">
+              0.75x Chậm
+            </button>
+            <button type="button" class="speed-btn active" data-rate="1" id="speed-normal" title="Tốc độ đọc chuẩn phòng thi 1.0x">
+              1.0x Chuẩn
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-group toolbar-right">
+          <!-- Stop Speech Button (visible when speaking) -->
+          <button type="button" class="action-pill btn-stop-audio hidden" id="btn-global-stop" title="Dừng phát âm thanh ngay">
+            <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span id="global-stop-label">Dừng phát</span>
+          </button>
+
+          <!-- Optional Local MP3 / Kewen Dialogue Bar Toggle -->
+          <button type="button" class="action-pill" id="btn-toggle-mp3" aria-expanded="false" aria-controls="mp3-drawer" title="Nghe thêm phần Hội thoại Bài khóa (课文 15:25-17:09) hoặc tải file MP3 khác">
+            <span aria-hidden="true">🎧</span>
+            <span class="hide-xs">Bài khóa (课文)</span>
+          </button>
+
+          <!-- SFX Sound Toggle -->
+          <button type="button" class="action-pill active" id="btn-toggle-sfx" aria-pressed="true" title="Bật/tắt âm thanh hiệu ứng khi chọn đúng/sai">
+            <span id="sfx-icon" aria-hidden="true">🔔</span>
+            <span class="hide-sm" id="sfx-label">Âm hiệu ứng</span>
+          </button>
+
+          <!-- Reset All Progress -->
+          <button type="button" class="action-pill btn-ghost-danger" id="btn-open-reset" title="Xóa tiến độ để ôn tập lại từ đầu">
+            <span aria-hidden="true">↺</span>
+            <span class="hide-sm">Đặt lại</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Kewen Dialogue & Local MP3 Player Bar -->
+      <div class="mp3-drawer hidden" id="mp3-drawer">
+        <div class="container mp3-drawer-inner">
+          <div class="mp3-info">
+            <strong>🎬 Hội thoại Bài khóa (会话 • 课文 — cắt từ cuối băng gốc):</strong>
+            <span>Nghe đoạn hội thoại mở rộng về phim võ thuật 《霍元甲》 &amp; 成龙, hoặc chọn file MP3 khác:</span>
+          </div>
+          <div class="mp3-controls">
+            <audio id="local-mp3-player" controls preload="metadata" src="audio/part_kewen.mp3"></audio>
+            <label class="mp3-upload-btn" for="mp3-file-input">
+              📂 Đổi file MP3...
+              <input type="file" id="mp3-file-input" accept="audio/*" hidden />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-bar" aria-label="Các phần học Bài 53">
+      <div class="container">
+        <div class="tabs-scroll" role="tablist" id="main-tablist">
+          <button type="button" role="tab" class="nav-tab active" data-tab="part1" aria-selected="true" id="tab-btn-part1">
+            <span class="tab-title">Phần 1: Nghe câu</span>
+            <span class="tab-badge" id="badge-part1">0/10</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" data-tab="part2" aria-selected="false" id="tab-btn-part2">
+            <span class="tab-title">Phần 2: Hội thoại</span>
+            <span class="tab-badge" id="badge-part2">0/10</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" data-tab="part3_1" aria-selected="false" id="tab-btn-part3_1">
+            <span class="tab-title">Phần 3.1: 中国功夫</span>
+            <span class="tab-badge" id="badge-part3_1">0/3</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" data-tab="part3_2" aria-selected="false" id="tab-btn-part3_2">
+            <span class="tab-title">Phần 3.2: 掩耳盗铃</span>
+            <span class="tab-badge" id="badge-part3_2">0/4</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab" data-tab="part3_3" aria-selected="false" id="tab-btn-part3_3">
+            <span class="tab-title">Phần 3.3: 李小龙传奇</span>
+            <span class="tab-badge" id="badge-part3_3">0/5</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab nav-tab-exam" data-tab="exam" aria-selected="false" id="tab-btn-exam">
+            <span class="tab-title">🏆 Thi thử tổng hợp</span>
+            <span class="tab-badge" id="badge-exam">100đ</span>
+          </button>
+          <button type="button" role="tab" class="nav-tab nav-tab-vocab" data-tab="vocab" aria-selected="false" id="tab-btn-vocab">
+            <span class="tab-title">💡 Từ vựng &amp; Bắt bẫy</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Main Application Workspace -->
+  <main class="container app-main" id="app-main" aria-live="polite">
+    <!-- Dynamic section content rendered by app.js -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container footer-inner">
+      <p><strong>Bài 53: 第五十三课 — 看电影，学文化</strong> • Ứng dụng ôn tập &amp; mô phỏng phòng thi nghe tiếng Trung</p>
+      <p class="footer-note">Mẹo: Bấm công tắc <strong>Pinyin</strong> để thử thách mặt chữ Hán, hoặc dùng nút <strong>Chỉ làm lại các câu sai</strong> ở cuối mỗi phần để nắm chắc 100% kiến thức.</p>
+    </div>
+  </footer>
+
+  <!-- Native Confirmation Dialog for Resetting Progress -->
+  <dialog class="confirm-dialog" id="reset-dialog" aria-labelledby="reset-dialog-title">
+    <div class="dialog-body">
+      <div class="dialog-icon" aria-hidden="true">🔄</div>
+      <h2 id="reset-dialog-title">Đặt lại tiến độ học tập?</h2>
+      <p>Bạn có thể chọn chỉ xóa các câu trả lời đang làm để luyện lại từ đầu (vẫn giữ kỷ lục điểm cao nhất), hoặc xóa toàn bộ dữ liệu đã lưu.</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-reset">Hủy bỏ</button>
+        <button type="button" class="btn btn-outline-danger" id="btn-reset-answers">Xóa bài làm (Giữ kỷ lục)</button>
+        <button type="button" class="btn btn-danger" id="btn-reset-all">Xóa toàn bộ</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
